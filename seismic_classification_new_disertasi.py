@@ -994,12 +994,9 @@ def run_feature_extraction(data_dir, output_csv, station_coords, valid_labels=No
          REFERENCE_STATION) → back-azimuth & slowness, dan Beam Power
          via delay-and-sum beamforming — keduanya memakai SELURUH stasiun
          yang tersedia untuk event tersebut (butuh minimal 3 stasiun).
-         Jika use_fk=False, langkah ini dilewati sepenuhnya (lebih cepat,
-         dan event hanya perlu stasiun referensi R0279 saja — tidak perlu
-         3 stasiun — sehingga lebih banyak event yang bisa dipakai).
-      4. Mengekstrak 11 fitur statistik/spektral HANYA dari trace stasiun
-         referensi (R0279) — bukan dari semua stasiun. Event tanpa trace
-         R0279 yang valid dilewati ([SKIP]). Ini membuat 1 event = 1 baris
+         Jika use_fk=False.
+      4. Mengekstrak 11 fitur statistik/spektral semua stasiun. Event tanpa trace
+         yang valid dilewati ([SKIP]). Ini membuat 1 event = 1 baris
          di CSV (bukan 1 baris per stasiun seperti versi sebelumnya), yang
          juga mencegah trace-trace dari event yang sama tersebar ke train
          DAN test set sekaligus.
@@ -1019,8 +1016,8 @@ def run_feature_extraction(data_dir, output_csv, station_coords, valid_labels=No
     use_fk         : bool
         True (default): sertakan Back_Azimuth, Slowness, Beam_Power di CSV
         (butuh minimal 3 stasiun per event). False: kolom-kolom itu TIDAK
-        dihitung maupun disertakan sama sekali (hanya perlu stasiun
-        referensi R0279).
+        dihitung maupun disertakan sama sekali ( stasiun
+        referensi RE5DE).
 
     Return
     ------
