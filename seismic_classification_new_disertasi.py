@@ -933,7 +933,7 @@ def load_stream_no_preprocessing(st_raw, **_ignored):
     Pembacaan data mseed TANPA preprocessing sinyal.
 
     Data di `data_dir` sudah berupa sinyal terkoreksi (folder
-    data_setelah_dikoreksi) dan sudah di-bandpass 0.8-1.8 Hz di luar pipeline
+    data_setelah_dikoreksi) dan sudah di-bandpass 1-20 Hz di luar pipeline
     ini, jadi di sini TIDAK ADA: detrend/demean, taper, instrument correction
     (PAZ), resample, maupun bandpass filter. Amplitudo & bentuk sinyal yang
     masuk ke ekstraksi fitur sama persis dengan isi file .mseed.
@@ -1159,13 +1159,13 @@ _DEFAULT_PAZ = AttribDict({
 
 _PREFILTER = [0.1, 0.5, 10.0, 20.0]   # [f1, f2, f3, f4] cosine taper Hz
 _TARGET_FS  = 100.0                     # Hz
-# Data (.mseed) sudah terkoreksi & di-bandpass 0.8-1.8 Hz SEBELUM masuk
+# Data (.mseed) sudah terkoreksi & di-bandpass 1-20 Hz SEBELUM masuk
 # pipeline ini, dan versi ini tidak melakukan preprocessing sama sekali.
 # _PAZ/_PREFILTER/_TARGET_FS di atas TIDAK dipakai lagi (dipertahankan hanya
 # supaya signature fungsi lama tidak berubah). _FMIN/_FMAX tetap dipakai
 # untuk batas sumbu plot spektrum.
-_FMIN       = 0.8                       # Hz — band sinyal riil di data
-_FMAX       = 1.8                       # Hz — band sinyal riil di data
+_FMIN       = 1.0                       # Hz — band sinyal riil di data
+_FMAX       = 20.0                       # Hz — band sinyal riil di data
 
 
 def run_feature_extraction_predict(
