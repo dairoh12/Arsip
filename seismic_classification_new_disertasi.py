@@ -1390,11 +1390,11 @@ def build_pipelines(n_classes):
     }
 
     xgb_grid = {
-        "model__n_estimators":     [200, 400],
-        "model__max_depth":        [4, 6, 8],
-        "model__learning_rate":    [0.05, 0.1],
-        "model__subsample":        [0.8, 1.0],
-        "model__colsample_bytree": [0.8, 1.0],
+    "model__n_estimators":     [50, 100, 200, 400],
+    "model__max_depth":        [2, 3, 4, 6, 8],
+    "model__learning_rate":    [0.03, 0.05, 0.1],
+    "model__subsample":        [0.6, 0.8, 1.0],
+    "model__colsample_bytree": [0.6, 0.8, 1.0],
     }
 
     return svm_pipe, xgb_pipe, svm_grid, xgb_grid
